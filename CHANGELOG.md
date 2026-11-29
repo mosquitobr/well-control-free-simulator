@@ -3,6 +3,19 @@
 All notable changes to **Well Control Free Simulator** are documented in this file.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] — 2026-11-29
+
+### Added
+- Native Windows 11 **MSIX** packaging (`packaging/msix/`, `scripts/build-msix.ps1`) configured for Microsoft Partner Center Store ID `9PKL2KH38VWF` (`Mosquitobr.WellControlFreeSimulator`), enabling Microsoft Store signing (zero SmartScreen warnings) and `winget --source msstore` distribution.
+- Clean, metadata-free Microsoft Store visual assets (`packaging/msix/Assets/`).
+- Cryptographic **SLSA Build Provenance Attestations** (`actions/attest-build-provenance@v2`) for all Windows, Linux, and Android release binaries.
+- Dedicated `PRIVACY.md` policy and `docs/MICROSOFT_STORE_PUBLISHING.md` certification checklist.
+
+### Fixed
+- Replaced `LICENSE` with the canonical verbatim Apache Software Foundation `Apache-2.0` text so GitHub detects `Apache-2.0` cleanly instead of `NOASSERTION`.
+- Updated `license_note` in the in-app About (`i`) dialog across Desktop (Windows/Linux) and Android (PT-BR & EN) from legacy `MIT` wording to `Apache-2.0`.
+- Updated `README.md`, `README.pt-BR.md`, and `SECURITY.md` to accurately reflect Microsoft Store MSIX trust, SLSA Build Provenance, and optional code-signing hooks.
+
 ## [1.0.2] — 2026-11-27
 
 ### Added

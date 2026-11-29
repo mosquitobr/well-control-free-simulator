@@ -194,7 +194,7 @@
     <string name="language_label">Language</string>
     <string name="about_disclaimer">Educational use. Always verify your operation procedures.</string>
     <string name="references_note">Normative and bibliographic references used as conceptual basis.</string>
-    <string name="license_note">Original MIT code. No affiliation with IADC, IWCF, API or the cited apps.</string>
+    <string name="license_note">Original Apache-2.0 code. No affiliation with IADC, IWCF, API or the cited apps.</string>
     <string name="build_label">Build</string>
     <string name="version_label">Version</string>
     <string name="alarm_kick">Kick detected: fluid gain in the well</string>

@@ -18,6 +18,7 @@ Please include:
 
 ## Build & Release Security
 
-- Official release binaries are built exclusively via GitHub Actions and published with **SHA-256 checksums** (`SHA256SUMS.txt`).
-- Windows release installers are configured for free open-source code signing through **SignPath Foundation** (`SignPath.io`).
+- Official release binaries are built exclusively via GitHub Actions and published with **SHA-256 checksums** (`SHA256SUMS.txt`) and cryptographic **SLSA Build Provenance Attestations** (`actions/attest-build-provenance`), verifiable via `gh attestation verify`.
+- Official Windows 11 Microsoft Store releases (Store ID `9PKL2KH38VWF`, package `Mosquitobr.WellControlFreeSimulator`) are packaged as **MSIX** in CI and signed by Microsoft during Store ingestion.
+- Optional conditional hooks for direct `.msi` code signing (Certum SimplySign / SignPath Foundation) remain available in `.github/workflows/release.yml` without storing any signing secrets in the repository.
 - Signing secrets and Android release keystores are stored exclusively outside the repository in GitHub Actions Secrets.

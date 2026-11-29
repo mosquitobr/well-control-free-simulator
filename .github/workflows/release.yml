@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 concurrency:
   group: release-${{ github.ref_name }}
@@ -26,7 +28,7 @@ jobs:
         run: python3 scripts/verify-parity.py
 
   package-windows:
-    name: Package Windows 11 (MSI + Portable ZIP + SignPath)
+    name: Package Windows 11 (MSIX + MSI + Portable ZIP)
     needs: [ verify ]
     runs-on: windows-2022
     timeout-minutes: 45
@@ -58,12 +60,28 @@ jobs:
           $appDir = "desktopApp\build\compose\binaries\main\app\ControleDePoco2"
           Copy-Item LICENSE, NOTICE, THIRD-PARTY-NOTICES.txt -Destination $appDir -Force
 
-      - name: Stage unsigned MSI
+      - name: Stage unsigned MSI & build Microsoft Store MSIX
         shell: pwsh
+        env:
+          MSSTORE_PACKAGE_NAME: ${{ vars.MSSTORE_PACKAGE_NAME || 'Mosquitobr.WellControlFreeSimulator' }}
+          MSSTORE_PUBLISHER_CN: ${{ vars.MSSTORE_PUBLISHER_CN || 'CN=964E21A5-0565-46E7-953F-FAAAC14BE811' }}
+          MSSTORE_DISPLAY_NAME: ${{ vars.MSSTORE_DISPLAY_NAME || 'WellControlFreeSimulator' }}
+          MSSTORE_PUBLISHER_DISPLAY_NAME: ${{ vars.MSSTORE_PUBLISHER_DISPLAY_NAME || 'Mosquitobr' }}
         run: |
           New-Item -ItemType Directory -Force -Path dist, staging | Out-Null
           $msi = Get-ChildItem "desktopApp\build\compose\binaries\main\msi\*.msi" | Select-Object -First 1
           Copy-Item $msi.FullName "staging\installer-unsigned.msi"
+
+          $version = "${{ github.ref_name }}".TrimStart('v')
+          $msixOut = "dist\WellControlFreeSimulator-${version}-windows-x64.msix"
+          .\scripts\build-msix.ps1 `
+            -AppImageDir "desktopApp\build\compose\binaries\main\app\ControleDePoco2" `
+            -Version $version `
+            -OutputPath $msixOut `
+            -PackageName $env:MSSTORE_PACKAGE_NAME `
+            -Publisher $env:MSSTORE_PUBLISHER_CN `
+            -StoreDisplayName $env:MSSTORE_DISPLAY_NAME `
+            -PublisherDisplayName $env:MSSTORE_PUBLISHER_DISPLAY_NAME
 
       # -----------------------------------------------------------------------
       # SignPath Foundation (Free OSS Code Signing for Windows SmartScreen)
@@ -150,6 +168,14 @@ jobs:
             "$h  $($_.Name)" | Out-File -Encoding ascii "$($_.FullName).sha256"
           }
 
+      - name: Attest Windows build provenance (SLSA)
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/WellControlFreeSimulator-*.msix
+            dist/WellControlFreeSimulator-*.msi
+            dist/WellControlFreeSimulator-*-portable.zip
+
       - name: Upload Windows release assets
         uses: actions/upload-artifact@v4
         with:
@@ -203,6 +229,14 @@ jobs:
               sha256sum "$f" > "${f}.sha256"
             done
           )
+
+      - name: Attest Linux build provenance (SLSA)
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/WellControlFreeSimulator-*.deb
+            dist/WellControlFreeSimulator-*.tar.gz
+            dist/WellControlFreeSimulator-*.jar
 
       - name: Upload Linux release assets
         uses: actions/upload-artifact@v4
@@ -296,6 +330,11 @@ jobs:
       - name: Clean up signing material
         if: always()
         run: rm -rf keystore
+
+      - name: Attest Android APK build provenance (SLSA)
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/WellControlFreeSimulator-*.apk
 
       - name: Upload Android release assets
         uses: actions/upload-artifact@v4

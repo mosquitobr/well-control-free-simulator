@@ -194,7 +194,7 @@
     <string name="language_label">Idioma</string>
     <string name="about_disclaimer">Uso educacional. Verifique sempre os procedimentos da sua operação.</string>
     <string name="references_note">Referências normativas e bibliográficas usadas como base conceitual.</string>
-    <string name="license_note">Código original MIT. Sem afiliação ao IADC, IWCF, API ou aos apps citados.</string>
+    <string name="license_note">Código original sob licença Apache-2.0. Sem afiliação ao IADC, IWCF, API ou aos apps citados.</string>
     <string name="build_label">Build</string>
     <string name="version_label">Versão</string>
     <string name="alarm_kick">Kick detectado: ganho de fluido no poço</string>

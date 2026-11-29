@@ -34,17 +34,27 @@ Todos os instaladores oficiais e hashes (`SHA256SUMS.txt`) estão disponíveis n
 
 ### Windows 11 (x64)
 - **Atalhos de teclado no Desktop:** `Espaço` (Play/Pause), `1`–`9` (abas do simulador), `K` (Kill Sheet), `Esc` (Voltar).
-- **Instalador MSI (recomendado):** baixe `WellControlFreeSimulator-<versão>-windows-x64.msi` (instalação por usuário, sem necessidade de privilégios de administrador).
+- **Microsoft Store (MSIX — recomendado, assinado pela Microsoft, zero aviso SmartScreen, Store ID `9PKL2KH38VWF`):**
+  Após a publicação na loja, instale pela Microsoft Store ou via Winget:
+  ```powershell
+  winget install 9PKL2KH38VWF --source msstore
+  ```
+- **Instalador MSI (GitHub Releases):** baixe `WellControlFreeSimulator-<versão>-windows-x64.msi` (instalação por usuário, sem necessidade de privilégios de administrador).
 - **Portátil (ZIP):** baixe `WellControlFreeSimulator-<versão>-windows-x64-portable.zip`, extraia e execute `ControleDePoco2.exe`.
-- **Winget** *(após aprovação do manifesto em `microsoft/winget-pkgs`)*:
+- **Winget Comunitário** *(PR [`microsoft/winget-pkgs#491373`](https://github.com/microsoft/winget-pkgs/pull/491373))*:
   ```powershell
   winget install mosquitobr.WellControlFreeSimulator
+  ```
+- **Verificação de integridade e proveniência SLSA:**
+  ```powershell
+  Get-FileHash WellControlFreeSimulator-1.0.3-windows-x64.msi -Algorithm SHA256
+  gh attestation verify WellControlFreeSimulator-1.0.3-windows-x64.msi -R mosquitobr/well-control-free-simulator
   ```
 
 ### Linux / WSL2 (x64)
 - **Debian / Ubuntu (`.deb`):**
   ```bash
-  sudo apt install ./WellControlFreeSimulator-1.0.0-linux-x64.deb
+  sudo apt install ./WellControlFreeSimulator-1.0.3-linux-x64.deb
   ```
 - **Portátil (`.tar.gz`)** ou **Uber JAR** *(requer Java 17+)* disponíveis na mesma Release.
 
@@ -74,8 +84,8 @@ python3 scripts/verify-opsec.py
 
 ## Privacidade e Segurança
 
-- **100% Offline:** zero chamadas de rede, zero telemetria, zero anúncios e zero rastreamento.
-- **Assinatura de Código (Windows):** preparado para assinatura gratuita open-source via **SignPath Foundation** (`SignPath.io`) — consulte [docs/SIGNPATH_AND_WINGET.md](docs/SIGNPATH_AND_WINGET.md).
+- **100% Offline:** zero chamadas de rede, zero telemetria, zero anúncios e zero rastreamento — consulte [PRIVACY.md](PRIVACY.md).
+- **Distribuição Confiável & Proveniência (Windows):** pacote MSIX nativo para **Microsoft Store** (Store ID `9PKL2KH38VWF`, assinado pela Microsoft) e **GitHub Build Provenance Attestations** (SLSA) + `SHA256SUMS.txt` em todos os binários — consulte [docs/MICROSOFT_STORE_PUBLISHING.md](docs/MICROSOFT_STORE_PUBLISHING.md) e [docs/SIGNPATH_AND_WINGET.md](docs/SIGNPATH_AND_WINGET.md).
 - **Divulgação de Vulnerabilidades:** consulte [SECURITY.md](SECURITY.md).
 
 ---

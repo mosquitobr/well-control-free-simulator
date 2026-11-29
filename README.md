@@ -44,30 +44,36 @@ All screenshots below are captured directly from the running simulator in Englis
 All official installers and checksums (`SHA256SUMS.txt`) are published on the [GitHub Releases](https://github.com/mosquitobr/well-control-free-simulator/releases) page.
 
 ### Windows 11 (x64)
-- **MSI Installer (recommended):** Download `WellControlFreeSimulator-<version>-windows-x64.msi` from Releases (per-user install, no admin privileges required).
+- **Microsoft Store (MSIX — recommended, Microsoft-signed, zero SmartScreen warnings, Store ID `9PKL2KH38VWF`):**
+  Once published, install directly from the Microsoft Store or via Winget:
+  ```powershell
+  winget install 9PKL2KH38VWF --source msstore
+  ```
+- **MSI Installer (GitHub Releases):** Download `WellControlFreeSimulator-<version>-windows-x64.msi` from Releases (per-user install, no admin privileges required).
 - **Portable ZIP:** Download `WellControlFreeSimulator-<version>-windows-x64-portable.zip`, extract, and run `ControleDePoco2.exe`.
-- **Winget** *(once manifest PR is merged into `microsoft/winget-pkgs`)*:
+- **Winget Community Repository** *(PR [`microsoft/winget-pkgs#491373`](https://github.com/microsoft/winget-pkgs/pull/491373))*:
   ```powershell
   winget install mosquitobr.WellControlFreeSimulator
   ```
-- **Verify integrity (PowerShell):**
+- **Verify integrity & SLSA build provenance (PowerShell):**
   ```powershell
-  Get-FileHash WellControlFreeSimulator-1.0.0-windows-x64.msi -Algorithm SHA256
+  Get-FileHash WellControlFreeSimulator-1.0.3-windows-x64.msi -Algorithm SHA256
+  gh attestation verify WellControlFreeSimulator-1.0.3-windows-x64.msi -R mosquitobr/well-control-free-simulator
   ```
 
 ### Linux / WSL2 (x64)
 - **Debian / Ubuntu (`.deb`):**
   ```bash
-  sudo apt install ./WellControlFreeSimulator-1.0.0-linux-x64.deb
+  sudo apt install ./WellControlFreeSimulator-1.0.3-linux-x64.deb
   ```
 - **Portable `.tar.gz`:**
   ```bash
-  tar -xzf WellControlFreeSimulator-1.0.0-linux-x64-portable.tar.gz
+  tar -xzf WellControlFreeSimulator-1.0.3-linux-x64-portable.tar.gz
   ./ControleDePoco2/bin/ControleDePoco2
   ```
 - **Universal Uber JAR** *(requires Java 17+)*:
   ```bash
-  java -jar WellControlFreeSimulator-1.0.0-linux-x64-uber.jar
+  java -jar WellControlFreeSimulator-1.0.3-linux-x64-uber.jar
   ```
 
 ### Android (8.0+ / API 26–35)
@@ -101,15 +107,12 @@ python3 scripts/verify-opsec.py
 
 ---
 
-## Code Signing Policy (SignPath Foundation)
+## Distribution Trust, Code Signing & Build Provenance
 
-Free code signing is provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
-
-- **Committers & Reviewers:** `@mosquitobr` (maintainer).
-- **Build & Signing Pipeline:** Official Windows installers are built exclusively from this public GitHub repository via GitHub Actions (`.github/workflows/release.yml`) with deterministic SHA-256 checksums.
-- **Privacy Policy:** This application is **100% offline**. It does not transmit data over the network, does not collect telemetry, and does not access personal files outside user-initiated local save/export dialogs.
-
-See [docs/SIGNPATH_AND_WINGET.md](docs/SIGNPATH_AND_WINGET.md) for maintainer onboarding instructions and Winget submission steps.
+- **Microsoft Store (Windows 11 MSIX — Store ID `9PKL2KH38VWF`):** Official Windows Store packages are built in GitHub Actions (`.github/workflows/release.yml`) with Partner Center identity `Mosquitobr.WellControlFreeSimulator` and **signed by Microsoft** during Store ingestion (eliminating SmartScreen warnings and enabling automatic updates + `winget --source msstore`). See [docs/MICROSOFT_STORE_PUBLISHING.md](docs/MICROSOFT_STORE_PUBLISHING.md).
+- **GitHub Releases (SLSA Build Provenance + SHA-256):** Every Windows (`.msix`, `.msi`, `.zip`), Linux (`.deb`, `.tar.gz`, `.jar`), and signed Android (`.apk`) release artifact is built exclusively from this public repository via GitHub Actions, published with consolidated `SHA256SUMS.txt`, and cryptographically attested with **GitHub Artifact Attestations (`actions/attest-build-provenance`)**.
+- **Optional Direct `.msi` Signing:** The release pipeline includes optional conditional hooks for OSS code signing providers (Certum SimplySign / SignPath Foundation) when credentials are configured — see [docs/SIGNPATH_AND_WINGET.md](docs/SIGNPATH_AND_WINGET.md).
+- **Privacy Policy:** See [PRIVACY.md](PRIVACY.md). This application is **100% offline** with zero network calls or telemetry.
 
 ---
 
