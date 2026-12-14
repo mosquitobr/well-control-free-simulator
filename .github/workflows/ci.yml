@@ -80,6 +80,7 @@ jobs:
         with:
           name: well-control-desktop-${{ matrix.os }}
           path: desktopApp/build/compose/jars/*.jar
+          retention-days: 7
           if-no-files-found: error
 
   android:
@@ -122,4 +123,5 @@ jobs:
         with:
           name: well-control-android-debug
           path: androidApp/build/outputs/apk/debug/androidApp-debug.apk
+          retention-days: 7
           if-no-files-found: error
