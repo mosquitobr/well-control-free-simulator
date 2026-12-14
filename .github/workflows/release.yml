@@ -181,6 +181,7 @@ jobs:
         with:
           name: release-windows
           path: dist/*
+          retention-days: 3
 
   package-linux:
     name: Package Linux / WSL (DEB + Portable TAR.GZ + Uber JAR)
@@ -243,6 +244,7 @@ jobs:
         with:
           name: release-linux
           path: dist/*
+          retention-days: 3
 
   package-android:
     name: Package Android (APK)
@@ -341,6 +343,7 @@ jobs:
         with:
           name: release-android
           path: dist/*
+          retention-days: 3
 
   publish-release:
     name: Publish Multiplatform GitHub Release
